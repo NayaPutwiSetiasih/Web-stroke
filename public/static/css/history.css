@@ -298,9 +298,10 @@
 }
 
 .page-btn.is-active{
-    background:var(--primary);
-    border-color:var(--primary);
+    background:linear-gradient(135deg,var(--primary),#0A3D82);
+    border-color:transparent;
     color:#fff;
+    box-shadow:0 6px 14px rgba(13,78,166,.22);
 }
 
 .page-btn:disabled{
