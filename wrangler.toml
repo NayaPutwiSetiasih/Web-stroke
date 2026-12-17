@@ -1,8 +1,0 @@
-name = "web-stroke"
-compatibility_date = "2025-01-01"
-pages_build_output_dir = "public"
-
-[[d1_databases]]
-binding = "DB"
-database_name = "web-stroke-db"
-database_id = "8221b56d-28b6-4b74-9ad5-2797465f57e4"
