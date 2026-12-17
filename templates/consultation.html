@@ -1,0 +1,114 @@
+{% extends 'layout.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/consultation.css') }}">
+{% endblock %}
+
+{% block title %}Konsultasi{% endblock %}
+
+{% block content %}
+
+<section class="consultation-page">
+
+<div class="container">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-10">
+
+<div class="text-center mb-5">
+
+<span class="section-badge">Konsultasi Interaktif</span>
+
+<h2 class="section-title mt-3">Konsultasi Stroke</h2>
+
+<p class="section-subtitle mx-auto">
+
+Gunakan <strong>chatbot konsultasi interaktif</strong> di bawah untuk bertanya
+seputar stroke, faktor risiko, gejala, dan pencegahan. Cukup ketik pertanyaan Anda
+dan chatbot akan merespons secara otomatis.
+
+</p>
+
+</div>
+
+<!-- Info Penting -->
+<div class="alert alert-info d-flex align-items-start">
+    <div class="me-3">
+        <i class="bi bi-info-circle-fill fs-3"></i>
+    </div>
+    <div>
+        <strong>Catatan Penting:</strong>
+        Hasil prediksi dari aplikasi StrokePredict merupakan
+        estimasi berdasarkan model Machine Learning dan <strong>bukan
+        merupakan diagnosis medis</strong>. Hasil ini hanya untuk meningkatkan
+        kesadaran akan risiko dan tidak menggantikan pemeriksaan maupun
+        konsultasi langsung dengan dokter spesialis saraf.
+    </div>
+</div>
+
+<!-- Chatbot Widget -->
+<div class="chatbot-card mb-4">
+    <!-- Header Chatbot -->
+    <div class="chatbot-header">
+        <div class="chatbot-avatar">
+            <i class="bi bi-robot"></i>
+        </div>
+        <div>
+            <h5 class="mb-0 fw-bold">Asisten StrokePredict</h5>
+            <small><i class="bi bi-circle-fill online-dot"></i> Online - Balas otomatis</small>
+        </div>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chatbot-body" id="chatMessages" role="log" aria-live="polite" aria-label="Percakapan konsultasi">
+        <div class="chat-msg bot">
+            <div class="chat-bubble">
+                Halo! 👋 Saya asisten konsultasi interaktif StrokePredict.
+                Saya dapat membantu menjawab pertanyaan seputar <strong>gejala stroke</strong>,
+                <strong>faktor risiko</strong>, <strong>pencegahan</strong>, dan cara
+                <strong>menggunakan sistem</strong> ini.
+                <br><br>
+                Coba tanyakan salah satu berikut:
+                <ul class="chat-suggestions mb-0 mt-2">
+                    <li><button type="button" class="chat-chip">Apa itu stroke?</button></li>
+                    <li><button type="button" class="chat-chip">Apa saja gejala stroke?</button></li>
+                    <li><button type="button" class="chat-chip">Bagaimana cara mencegah stroke?</button></li>
+                    <li><button type="button" class="chat-chip">Apa faktor risiko stroke?</button></li>
+                    <li><button type="button" class="chat-chip">Bagaimana cara menggunakan sistem ini?</button></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Input -->
+    <div class="chatbot-input">
+        <label for="chatInput" class="visually-hidden">Tulis pertanyaan Anda</label>
+        <input type="text" id="chatInput" class="form-control" placeholder="Ketik pertanyaan Anda..." autocomplete="off">
+        <button id="chatSendBtn" class="btn btn-primary ms-2" type="button" aria-label="Kirim pertanyaan">
+            <i class="bi bi-send-fill" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+
+<div class="text-center mt-4">
+
+<a href="/prediction" class="btn btn-primary btn-lg rounded-pill px-5">
+
+<i class="bi bi-shield-check me-2"></i>
+
+Lakukan Prediksi Sekarang
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+{% endblock %}

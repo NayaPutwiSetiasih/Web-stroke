@@ -1,0 +1,254 @@
+/* =========================================================
+   RESULT CARD (rendered by prediction.js)
+   ========================================================= */
+.result-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:42px;
+    box-shadow:var(--shadow);
+    animation:result-in .5s var(--ease) both;
+}
+
+.result-card:focus{
+    outline:none;
+}
+
+@keyframes result-in{
+    from{ opacity:0; transform:translateY(18px) scale(.985); }
+    to{ opacity:1; transform:none; }
+}
+
+.result-head{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.result-icon{
+    width:62px;
+    height:62px;
+    display:grid;
+    place-items:center;
+    font-size:1.7rem;
+    border-radius:var(--radius);
+    flex-shrink:0;
+}
+
+.result-icon.is-risk{
+    background:var(--danger-bg);
+    color:var(--danger);
+}
+
+.result-icon.is-safe{
+    background:var(--success-bg);
+    color:var(--success);
+}
+
+.result-head h2{
+    font-size:1.45rem;
+    font-weight:800;
+    letter-spacing:-.015em;
+    margin:0;
+}
+
+.result-head p{
+    margin:6px 0 0;
+    font-size:.9rem;
+    color:var(--muted);
+}
+
+/* Verdict banner */
+.result-verdict{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-top:28px;
+    padding:24px 28px;
+    border-radius:var(--radius-lg);
+}
+
+.result-verdict.is-risk{
+    background:linear-gradient(135deg,#FFF3F3,#FDE7E8);
+    border:1px solid #F6CFD1;
+}
+
+.result-verdict.is-safe{
+    background:linear-gradient(135deg,#EEFBF5,#E2F6EC);
+    border:1px solid #C6EBD9;
+}
+
+.verdict-item small{
+    display:block;
+    margin-bottom:4px;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.07em;
+    text-transform:uppercase;
+    color:var(--muted);
+}
+
+.verdict-item strong{
+    font-size:1.6rem;
+    font-weight:800;
+    line-height:1.25;
+    letter-spacing:-.02em;
+    color:var(--ink);
+}
+
+.result-verdict.is-risk .verdict-item strong{ color:#C0323A; }
+.result-verdict.is-safe .verdict-item strong{ color:#0B7A52; }
+
+.verdict-prob{
+    text-align:right;
+    margin-left:auto;
+}
+
+/* Probability bar */
+.prob-bar{
+    height:10px;
+    margin-top:14px;
+    border-radius:var(--radius-pill);
+    background:#EDF2F9;
+    overflow:hidden;
+}
+
+.prob-bar span{
+    display:block;
+    height:100%;
+    border-radius:var(--radius-pill);
+    transition:width .9s var(--ease);
+}
+
+.prob-bar.is-risk span{
+    background:linear-gradient(90deg,#F0898D,var(--danger));
+}
+
+.prob-bar.is-safe span{
+    background:linear-gradient(90deg,#4ED4A4,#0E9464);
+}
+
+/* Input summary */
+.result-subtitle{
+    display:flex;
+    align-items:center;
+    margin:38px 0 16px;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.input-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+}
+
+.input-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding:14px 18px;
+    background:var(--primary-softer);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+}
+
+.input-item span{
+    font-size:.9rem;
+    color:var(--text);
+}
+
+.input-item strong{
+    font-size:.94rem;
+    font-weight:600;
+    color:var(--ink);
+    text-align:right;
+}
+
+/* Recommendations */
+.recommendation{
+    margin-top:28px;
+    padding:26px;
+    background:var(--primary-softer);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+}
+
+.recommendation h5{
+    display:flex;
+    align-items:center;
+    margin-bottom:18px;
+    font-size:1.03rem;
+    font-weight:700;
+    color:var(--ink);
+}
+
+.recommendation ul{
+    list-style:none;
+    padding:0;
+    margin:0;
+    display:grid;
+    gap:12px;
+}
+
+.recommendation li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:.94rem;
+    line-height:1.6;
+    color:var(--text);
+}
+
+.recommendation li i{
+    margin-top:3px;
+    color:var(--success);
+    flex-shrink:0;
+}
+
+/* Disclaimer */
+.result-note{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-top:28px;
+    padding:18px 20px;
+    background:var(--warning-bg);
+    border:1px solid #F2E0B4;
+    border-radius:var(--radius);
+    font-size:.88rem;
+    line-height:1.6;
+    color:#8A6A15;
+}
+
+.result-note i{
+    margin-top:3px;
+    color:var(--warning);
+    flex-shrink:0;
+}
+
+@media (max-width:767.98px){
+    .result-card{
+        padding:28px 20px;
+    }
+    .result-head{
+        flex-direction:column;
+        text-align:center;
+        gap:14px;
+    }
+    .result-verdict{
+        flex-direction:column;
+        text-align:center;
+    }
+    .verdict-prob{
+        margin-left:0;
+        text-align:center;
+    }
+    .input-grid{
+        grid-template-columns:1fr;
+    }
+}

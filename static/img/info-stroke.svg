@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="Ilustrasi perisai kesehatan dengan denyut nadi dan penanda gejala, pencegahan, serta deteksi dini">
+  <defs>
+    <linearGradient id="is-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D4EA6"/>
+      <stop offset="1" stop-color="#1E8BFF"/>
+    </linearGradient>
+    <linearGradient id="is-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6F1FE"/>
+      <stop offset="1" stop-color="#D3E7FF"/>
+    </linearGradient>
+    <filter id="is-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B1B33" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <circle cx="260" cy="258" r="246" fill="#F3F9FF"/>
+  <circle cx="260" cy="252" r="184" fill="url(#is-ring)"/>
+
+  <path d="M260 132 C292 150 328 160 352 164 L352 250 C352 322 312 372 260 396 C208 372 168 322 168 250 L168 164 C192 160 228 150 260 132 Z"
+        fill="url(#is-shield)"/>
+  <path d="M260 156 C286 171 314 179 332 182 L332 251 C332 312 300 354 260 374 C220 354 188 312 188 251 L188 182 C206 179 234 171 260 156 Z"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="3"/>
+
+  <polyline points="196,262 224,262 236,230 252,294 266,250 278,262 324,262"
+            fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g filter="url(#is-shadow)">
+    <rect x="392" y="96" width="60" height="60" rx="18" fill="#FFFFFF"/>
+    <rect x="46" y="210" width="60" height="60" rx="18" fill="#FFFFFF"/>
+    <rect x="392" y="344" width="60" height="60" rx="18" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(410,114)">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="#0D4EA6" stroke-width="2"/>
+    <polyline points="12,7 12,12 16,14" fill="none" stroke="#0D4EA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(64,228)">
+    <path d="M12 3 22 20 2 20 Z" fill="#F5A623"/>
+    <line x1="12" y1="9" x2="12" y2="15" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="12" cy="17.6" r="1.3" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(410,362)">
+    <path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z" fill="#20C997"/>
+  </g>
+</svg>

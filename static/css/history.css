@@ -1,0 +1,243 @@
+/* =========================================================
+   HISTORY PAGE
+   ========================================================= */
+.history-page{
+    padding:56px 0 96px;
+    min-height:calc(100vh - var(--nav-h));
+    background:
+        radial-gradient(720px 380px at 8% 0%,rgba(18,85,156,.09),transparent 62%),
+        linear-gradient(180deg,#F6FAFE 0%,#EBF2FA 100%);
+}
+
+/* Table card */
+.history-card{
+    padding:10px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+}
+
+.table-responsive{
+    border-radius:calc(var(--radius-lg) - 6px);
+    scrollbar-width:thin;
+}
+
+.history-table{
+    width:100%;
+    margin:0;
+    border-collapse:separate;
+    border-spacing:0;
+    font-size:.9rem;
+}
+
+.history-table th{
+    position:sticky;
+    top:0;
+    z-index:2;
+    padding:16px 14px;
+    text-align:left;
+    font-size:.74rem;
+    font-weight:600;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    color:var(--muted);
+    background:var(--primary-softer);
+    border-bottom:1px solid var(--line);
+    white-space:nowrap;
+}
+
+.history-table td{
+    padding:16px 14px;
+    color:var(--ink);
+    border-bottom:1px solid #F1F6FC;
+    white-space:nowrap;
+}
+
+.history-table tbody tr:last-child td{
+    border-bottom:none;
+}
+
+.history-table tbody tr{
+    transition:background-color var(--dur) var(--ease);
+}
+
+.history-table tbody tr:hover{
+    background:#F7FBFF;
+}
+
+.history-table th.num,
+.history-table td.num{
+    text-align:right;
+}
+
+/* Risk badge */
+.risk-badge{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:var(--radius-pill);
+    font-size:.76rem;
+    font-weight:600;
+    white-space:nowrap;
+}
+
+.risk-badge.is-risk{
+    background:var(--danger-bg);
+    color:#C0323A;
+}
+
+.risk-badge.is-safe{
+    background:var(--success-bg);
+    color:#0B7A52;
+}
+
+/* Per-row delete action */
+.history-table th.actions,
+.history-table td.actions{
+    text-align:center;
+    width:1%;
+}
+
+.history-delete-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    padding:0;
+    font-size:.9rem;
+    color:#C0323A;
+    background:#fff;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius-pill);
+    transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+
+.history-delete-btn:hover,
+.history-delete-btn:focus-visible{
+    background:var(--danger-bg);
+    border-color:#E7B5B8;
+}
+
+/* Empty state */
+.history-empty{
+    padding:64px 24px;
+    text-align:center;
+    background:#fff;
+    border:1px dashed var(--line-strong);
+    border-radius:var(--radius-lg);
+}
+
+.history-empty-icon{
+    width:72px;
+    height:72px;
+    margin:0 auto 18px;
+    display:grid;
+    place-items:center;
+    font-size:2rem;
+    color:var(--primary);
+    background:var(--primary-soft);
+    border-radius:var(--radius-lg);
+}
+
+.history-empty h3{
+    font-size:1.3rem;
+    font-weight:700;
+    margin-bottom:.5rem;
+}
+
+.history-empty p{
+    max-width:46ch;
+    margin:0 auto 22px;
+    color:var(--text);
+    line-height:1.75;
+}
+
+@media (max-width:991.98px){
+    .history-page{
+        padding:40px 0 72px;
+    }
+
+    /* Turn the wide table into stacked rows so no column is cut off */
+    .history-card{
+        padding:0;
+        background:transparent;
+        border:0;
+        box-shadow:none;
+        overflow:visible;
+    }
+
+    .table-responsive{
+        overflow:visible;
+        border-radius:0;
+    }
+
+    .history-table thead{
+        display:none;
+    }
+
+    .history-table tbody tr{
+        display:block;
+        margin-bottom:14px;
+        padding:6px 0;
+        background:#fff;
+        border:1px solid var(--line);
+        border-radius:var(--radius);
+        box-shadow:var(--shadow-sm);
+    }
+
+    .history-table td{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:16px;
+        padding:11px 18px;
+        text-align:right;
+        white-space:normal;
+        border-bottom:1px solid #F1F6FC;
+    }
+
+    .history-table tbody tr td:last-child{
+        border-bottom:none;
+    }
+
+    .history-table td::before{
+        content:attr(data-label);
+        flex-shrink:0;
+        font-size:.74rem;
+        font-weight:600;
+        letter-spacing:.05em;
+        text-transform:uppercase;
+        color:var(--muted);
+        text-align:left;
+    }
+
+    .history-table th.num,
+    .history-table td.num{
+        text-align:right;
+    }
+}
+
+/* Compact table for laptop widths (lg up to ~1500px), so all ten columns
+   including the action column stay inside the card without horizontal scroll. */
+@media (min-width:992px) and (max-width:1499.98px){
+    .history-table{
+        font-size:.8rem;
+    }
+
+    .history-table th,
+    .history-table td{
+        padding:14px 8px;
+    }
+
+    .history-table th{
+        font-size:.68rem;
+        letter-spacing:.03em;
+    }
+
+    .risk-badge{
+        padding:4px 8px;
+        font-size:.7rem;
+    }
+}

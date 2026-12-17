@@ -1,0 +1,132 @@
+{% extends 'layout.html' %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/history.css') }}">
+{% endblock %}
+
+{% block title %}Riwayat Prediksi{% endblock %}
+
+{% block content %}
+
+<section class="history-page">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="section-badge">
+Riwayat Prediksi
+</span>
+
+<h2 class="section-title mt-3">
+Riwayat Hasil Prediksi
+</h2>
+
+<p class="section-subtitle mx-auto">
+
+Berikut daftar prediksi risiko stroke yang pernah dilakukan pada
+perangkat ini, tersimpan otomatis di database.
+
+</p>
+
+</div>
+
+{% if riwayat %}
+
+<div class="history-card">
+
+    <div class="table-responsive">
+
+        <table class="history-table">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Waktu</th>
+                    <th scope="col" class="num">Usia</th>
+                    <th scope="col">Jenis Kelamin</th>
+                    <th scope="col">Hipertensi</th>
+                    <th scope="col">Penyakit Jantung</th>
+                    <th scope="col">Riwayat Diabetes</th>
+                    <th scope="col" class="num">BMI</th>
+                    <th scope="col" class="num">Probabilitas</th>
+                    <th scope="col">Kategori</th>
+                    <th scope="col" class="actions">Aksi</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for r in riwayat %}
+
+                <tr>
+
+                    <td data-label="Waktu">{{ r['created_at'] }}</td>
+                    <td class="num" data-label="Usia">{{ r['age'] }}</td>
+                    <td data-label="Jenis Kelamin">{{ r['gender'] }}</td>
+                    <td data-label="Hipertensi">{{ r['hypertension'] }}</td>
+                    <td data-label="Penyakit Jantung">{{ r['heart_disease'] }}</td>
+                    <td data-label="Riwayat Diabetes">{{ r['diabetes'] }}</td>
+                    <td class="num" data-label="BMI">{{ r['bmi'] }}</td>
+                    <td class="num" data-label="Probabilitas">{{ r['probability'] }}%</td>
+                    <td data-label="Kategori">
+                        <span class="risk-badge {% if r['risk_category'] == 'Berisiko Stroke' %}is-risk{% else %}is-safe{% endif %}">
+                            {{ r['risk_category'] }}
+                        </span>
+                    </td>
+                    <td data-label="Aksi" class="actions">
+                        <form method="post" action="/history/delete/{{ r['id'] }}"
+                              onsubmit="return confirm('Hapus prediksi ini dari riwayat?');">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit" class="history-delete-btn" title="Hapus prediksi ini">
+                                <i class="bi bi-trash3" aria-hidden="true"></i>
+                                <span class="visually-hidden">Hapus prediksi ini</span>
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% else %}
+
+<div class="history-empty">
+
+    <span class="history-empty-icon">
+        <i class="bi bi-inbox"></i>
+    </span>
+
+    <h3>Belum ada riwayat prediksi</h3>
+
+    <p>
+        Setiap hasil prediksi akan otomatis tersimpan di sini.
+        Lakukan prediksi pertama Anda untuk melihat riwayatnya.
+    </p>
+
+    <a href="/prediction" class="btn btn-primary px-4">
+
+        <i class="bi bi-shield-check me-2"></i>Mulai Prediksi
+
+    </a>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+{% endblock %}

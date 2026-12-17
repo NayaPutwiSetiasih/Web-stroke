@@ -1,0 +1,93 @@
+/* =========================================================
+   PREDICTION PAGE
+   ========================================================= */
+.prediction-page{
+    padding:56px 0 96px;
+    background:
+        radial-gradient(720px 380px at 92% 0%,rgba(14,147,132,.1),transparent 62%),
+        linear-gradient(180deg,#F6FAFE 0%,#EBF2FA 100%);
+    min-height:calc(100vh - var(--nav-h));
+}
+
+.prediction-box{
+    position:relative;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-xl);
+    padding:46px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+
+.prediction-box::before{
+    content:"";
+    position:absolute;
+    inset:0 0 auto 0;
+    height:5px;
+    background:linear-gradient(90deg,var(--primary),var(--secondary));
+}
+
+.prediction-title{
+    font-size:clamp(1.7rem,2.6vw,2.15rem);
+    font-weight:800;
+    letter-spacing:-.025em;
+    color:var(--ink);
+    margin-top:16px;
+}
+
+.prediction-subtitle{
+    max-width:60ch;
+    margin:14px auto 0;
+    font-size:1rem;
+    line-height:1.8;
+    color:var(--text);
+}
+
+/* Error message */
+.form-error{
+    margin-bottom:4px;
+    padding:14px 18px;
+    background:var(--danger-bg);
+    border:1px solid #F6CFD1;
+    border-left:4px solid var(--danger);
+    border-radius:var(--radius-sm);
+    color:#A32B31;
+    font-size:.92rem;
+    line-height:1.55;
+}
+
+.form-error:focus-visible{
+    outline:3px solid rgba(216,67,74,.4);
+    outline-offset:2px;
+}
+
+/* Submit button */
+.prediction-btn{
+    min-height:58px;
+    font-size:1.03rem;
+    font-weight:600;
+    border-radius:var(--radius);
+}
+
+/* Privacy note */
+.prediction-box .text-secondary{
+    display:inline-block;
+    max-width:64ch;
+    font-size:.86rem;
+    line-height:1.7;
+    color:var(--muted) !important;
+}
+
+@media (max-width:767.98px){
+    .prediction-page{
+        padding:40px 0 72px;
+    }
+    .prediction-box{
+        padding:28px 20px;
+        border-radius:var(--radius-lg);
+    }
+    .gender-group,
+    .yesno-group{
+        flex-direction:column;
+    }
+}

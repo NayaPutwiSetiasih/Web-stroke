@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.commandcode/
+predictions.db
+train_result.txt

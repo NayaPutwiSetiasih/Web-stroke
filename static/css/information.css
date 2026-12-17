@@ -1,0 +1,220 @@
+/* =========================================================
+   INFORMATION PAGE
+   ========================================================= */
+.information-page{
+    padding:56px 0 96px;
+    min-height:calc(100vh - var(--nav-h));
+    background:
+        radial-gradient(720px 380px at 92% 0%,rgba(14,147,132,.1),transparent 62%),
+        linear-gradient(180deg,#F6FAFE 0%,#EBF2FA 100%);
+}
+
+.info-hero{
+    margin-bottom:56px;
+}
+
+.info-hero-img{
+    display:block;
+    width:100%;
+    max-width:400px;
+    margin-inline:auto;
+}
+
+/* Info cards */
+.info-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    height:100%;
+    padding:30px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+    overflow:hidden;
+    transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),
+               border-color var(--dur) var(--ease);
+}
+
+.info-card::before{
+    content:"";
+    position:absolute;
+    inset:0 auto 0 0;
+    width:4px;
+    background:linear-gradient(180deg,var(--primary),var(--secondary));
+    opacity:0;
+    transition:opacity var(--dur) var(--ease);
+}
+
+.info-card:hover{
+    transform:translateY(-5px);
+    border-color:var(--primary-soft);
+    box-shadow:var(--shadow);
+}
+
+.info-card:hover::before{
+    opacity:1;
+}
+
+.card-header-custom{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+}
+
+.info-icon{
+    width:52px;
+    height:52px;
+    display:grid;
+    place-items:center;
+    font-size:1.35rem;
+    color:var(--primary);
+    background:var(--primary-soft);
+    border-radius:var(--radius-sm);
+    flex-shrink:0;
+}
+
+.card-header-custom h4{
+    margin:0;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.info-card p,
+.info-card li{
+    font-size:.95rem;
+    line-height:1.8;
+    color:var(--text);
+}
+
+.info-card p{
+    margin:0;
+}
+
+.info-card ul{
+    margin:0;
+    padding-left:20px;
+}
+
+.info-card p + ul{
+    margin-top:12px;
+}
+
+.info-card ul + p{
+    margin-top:12px;
+}
+
+.info-card li{
+    margin-bottom:10px;
+}
+
+.info-card li::marker{
+    color:var(--primary);
+}
+
+.info-card .info-subhead{
+    margin:16px 0 10px;
+    font-weight:600;
+    color:var(--ink);
+}
+
+.info-source{
+    display:block;
+    margin-top:auto;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:.78rem;
+    line-height:1.6;
+    font-style:italic;
+    color:var(--muted);
+}
+
+/* Stat grid */
+.stat-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.stat-item{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    padding:16px;
+    background:var(--primary-softer);
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+}
+
+.stat-value{
+    font-size:1.35rem;
+    font-weight:800;
+    letter-spacing:-.02em;
+    line-height:1.2;
+    color:var(--primary);
+}
+
+.stat-label{
+    font-size:.84rem;
+    line-height:1.5;
+    color:var(--text);
+}
+
+/* References */
+.reference-section{
+    margin-top:56px;
+    padding:34px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+}
+
+.reference-list{
+    margin:0;
+    padding-left:22px;
+}
+
+.reference-list li{
+    margin-bottom:14px;
+    font-size:.93rem;
+    line-height:1.8;
+    color:var(--text);
+}
+
+.reference-list li::marker{
+    color:var(--primary);
+    font-weight:600;
+}
+
+.reference-list a{
+    color:var(--primary);
+    word-break:break-word;
+}
+
+.reference-list a:hover{
+    text-decoration:underline;
+}
+
+@media (max-width:991.98px){
+    .information-page{
+        padding:40px 0 72px;
+    }
+    .info-hero{
+        margin-bottom:40px;
+    }
+    .reference-section{
+        margin-top:40px;
+        padding:24px;
+    }
+}
+
+@media (max-width:575.98px){
+    .stat-grid{
+        grid-template-columns:1fr;
+    }
+    .info-card{
+        padding:24px;
+    }
+}

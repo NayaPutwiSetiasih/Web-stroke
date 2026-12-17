@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" width="520" height="520" role="img" aria-label="Ilustrasi otak dan pemantauan kesehatan">
+  <defs>
+    <linearGradient id="as-brain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0D4EA6"/>
+      <stop offset="1" stop-color="#1E8BFF"/>
+    </linearGradient>
+    <linearGradient id="as-ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6F1FE"/>
+      <stop offset="1" stop-color="#D3E7FF"/>
+    </linearGradient>
+    <linearGradient id="as-pulse" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D4EA6"/>
+      <stop offset="1" stop-color="#0090FF"/>
+    </linearGradient>
+    <filter id="as-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B1B33" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <circle cx="260" cy="258" r="246" fill="#F3F9FF"/>
+  <circle cx="260" cy="252" r="184" fill="url(#as-ring)"/>
+
+  <g fill="url(#as-brain)">
+    <circle cx="196" cy="204" r="50"/>
+    <circle cx="260" cy="184" r="54"/>
+    <circle cx="324" cy="204" r="50"/>
+    <circle cx="176" cy="252" r="46"/>
+    <circle cx="344" cy="252" r="46"/>
+    <circle cx="260" cy="250" r="58"/>
+    <circle cx="200" cy="300" r="50"/>
+    <circle cx="260" cy="318" r="50"/>
+    <circle cx="320" cy="300" r="50"/>
+  </g>
+
+  <g fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-linecap="round">
+    <line x1="260" y1="168" x2="260" y2="346" stroke-width="3"/>
+    <path d="M 210 226 C 224 214 244 214 252 230" stroke-width="3"/>
+    <path d="M 310 226 C 296 214 276 214 268 230" stroke-width="3"/>
+    <path d="M 214 288 C 230 298 252 298 260 284" stroke-width="3"/>
+    <path d="M 306 288 C 290 298 268 298 260 284" stroke-width="3"/>
+  </g>
+
+  <polyline points="120,418 182,418 202,418 214,388 230,448 246,410 260,418 400,418"
+            fill="none" stroke="url(#as-pulse)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g filter="url(#as-shadow)">
+    <rect x="392" y="96" width="60" height="60" rx="18" fill="#FFFFFF"/>
+    <rect x="46" y="210" width="60" height="60" rx="18" fill="#FFFFFF"/>
+    <rect x="392" y="344" width="60" height="60" rx="18" fill="#FFFFFF"/>
+  </g>
+  <g transform="translate(410,114)">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#FF6B6B"/>
+  </g>
+  <g transform="translate(64,228)">
+    <path d="M12 2.5c3.6 4.6 5.5 7.6 5.5 10.2a5.5 5.5 0 1 1-11 0C6.5 10.1 8.4 7.1 12 2.5z" fill="#0090FF"/>
+  </g>
+  <g transform="translate(410,362)">
+    <path d="M12 2 4 5v6.5c0 5 3.4 8.6 8 9.5 4.6-.9 8-4.5 8-9.5V5z" fill="#20C997"/>
+    <polyline points="8.5,12.2 11,14.7 15.5,10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
