@@ -149,8 +149,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         '<tbody>' + tbody + '</tbody>' +
                     '</table>' +
                 '</div>' +
-            '</div>' +
-            buildPagination(currentPage, limit, total, totalPages);
+                buildPagination(currentPage, limit, total, totalPages) +
+            '</div>';
 
         container.querySelectorAll('[data-delete-id]').forEach(function (btn) {
             btn.addEventListener('click', function () {

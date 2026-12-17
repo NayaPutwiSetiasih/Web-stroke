@@ -29,27 +29,28 @@
     margin:0;
     border-collapse:separate;
     border-spacing:0;
-    font-size:.9rem;
+    font-size:.86rem;
 }
 
 .history-table th{
     position:sticky;
     top:0;
     z-index:2;
-    padding:16px 14px;
+    padding:14px 10px;
     text-align:left;
-    font-size:.74rem;
+    font-size:.72rem;
     font-weight:600;
-    letter-spacing:.05em;
+    letter-spacing:.04em;
+    line-height:1.35;
     text-transform:uppercase;
     color:var(--muted);
     background:var(--primary-softer);
     border-bottom:1px solid var(--line);
-    white-space:nowrap;
+    white-space:normal;
 }
 
 .history-table td{
-    padding:16px 14px;
+    padding:14px 10px;
     color:var(--ink);
     border-bottom:1px solid #F1F6FC;
     white-space:nowrap;
@@ -242,19 +243,16 @@
     }
 }
 
-/* Pagination */
+/* Pagination (integrated inside .history-card) */
 .history-pagination{
-    margin-top:24px;
-    padding:14px 18px;
+    margin-top:8px;
+    padding:16px 14px 10px;
     display:flex;
     flex-wrap:wrap;
     align-items:center;
     justify-content:space-between;
     gap:14px;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:var(--radius-lg);
-    box-shadow:var(--shadow-sm);
+    border-top:1px solid var(--line);
 }
 
 .history-page-info{
