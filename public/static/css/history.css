@@ -241,3 +241,83 @@
         font-size:.7rem;
     }
 }
+
+/* Pagination */
+.history-pagination{
+    margin-top:24px;
+    padding:14px 18px;
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-sm);
+}
+
+.history-page-info{
+    font-size:.88rem;
+    color:var(--muted);
+}
+
+.history-page-info strong{
+    color:var(--ink);
+}
+
+.history-page-nav{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+}
+
+.page-btn{
+    min-width:38px;
+    height:38px;
+    padding:0 12px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:.88rem;
+    font-weight:600;
+    color:var(--ink);
+    background:#fff;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius-pill);
+    cursor:pointer;
+    transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease);
+}
+
+.page-btn:hover:not(:disabled),
+.page-btn:focus-visible:not(:disabled){
+    background:var(--primary-softer);
+    border-color:var(--primary);
+    color:var(--primary);
+}
+
+.page-btn.is-active{
+    background:var(--primary);
+    border-color:var(--primary);
+    color:#fff;
+}
+
+.page-btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.page-ellipsis{
+    padding:0 6px;
+    color:var(--muted);
+    font-weight:600;
+    user-select:none;
+}
+
+@media (max-width:575.98px){
+    .history-pagination{
+        justify-content:center;
+        text-align:center;
+    }
+}

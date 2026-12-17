@@ -4,6 +4,9 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
+    var currentPage = 1;
+    var pageSize = 10;
+
     function escapeHtml(value) {
         return String(value == null ? '' : value)
             .replace(/&/g, '&amp;')
@@ -25,11 +28,81 @@ document.addEventListener('DOMContentLoaded', function () {
             '</div>';
     }
 
-    function renderRows(rows) {
-        if (!rows || !rows.length) {
+    function getPageItems(page, totalPages) {
+        if (totalPages <= 7) {
+            var all = [];
+            for (var i = 1; i <= totalPages; i++) {
+                all.push(i);
+            }
+            return all;
+        }
+        var items = [1];
+        var start = Math.max(2, page - 1);
+        var end = Math.min(totalPages - 1, page + 1);
+        if (start > 2) {
+            items.push('...');
+        }
+        for (var p = start; p <= end; p++) {
+            items.push(p);
+        }
+        if (end < totalPages - 1) {
+            items.push('...');
+        }
+        items.push(totalPages);
+        return items;
+    }
+
+    function buildPagination(page, limit, total, totalPages) {
+        var startItem = (page - 1) * limit + 1;
+        var endItem = Math.min(total, page * limit);
+        var pageItems = getPageItems(page, totalPages);
+
+        var buttonsHtml =
+            '<button type="button" class="page-btn" data-page="' + (page - 1) + '"' + (page <= 1 ? ' disabled' : '') + ' aria-label="Halaman sebelumnya">' +
+                '<i class="bi bi-chevron-left" aria-hidden="true"></i>' +
+            '</button>';
+
+        pageItems.forEach(function (item) {
+            if (item === '...') {
+                buttonsHtml += '<span class="page-ellipsis" aria-hidden="true">...</span>';
+            } else {
+                var activeClass = item === page ? ' is-active' : '';
+                var ariaCurrent = item === page ? ' aria-current="page"' : '';
+                buttonsHtml +=
+                    '<button type="button" class="page-btn' + activeClass + '" data-page="' + item + '"' + ariaCurrent + '>' +
+                        item +
+                    '</button>';
+            }
+        });
+
+        buttonsHtml +=
+            '<button type="button" class="page-btn" data-page="' + (page + 1) + '"' + (page >= totalPages ? ' disabled' : '') + ' aria-label="Halaman berikutnya">' +
+                '<i class="bi bi-chevron-right" aria-hidden="true"></i>' +
+            '</button>';
+
+        return (
+            '<div class="history-pagination">' +
+                '<div class="history-page-info">' +
+                    'Menampilkan <strong>' + startItem + '&ndash;' + endItem + '</strong> dari <strong>' + total + '</strong> riwayat' +
+                '</div>' +
+                '<nav class="history-page-nav" aria-label="Navigasi halaman riwayat">' +
+                    buttonsHtml +
+                '</nav>' +
+            '</div>'
+        );
+    }
+
+    function renderRows(data) {
+        var rows = data.riwayat || [];
+        var total = Number(data.total || rows.length);
+        if (!rows.length && total === 0) {
             renderEmpty();
             return;
         }
+
+        currentPage = Number(data.page || 1);
+        var limit = Number(data.limit || pageSize);
+        var totalPages = Number(data.totalPages || 1);
 
         var tbody = rows.map(function (r) {
             var isRisk = r.risk_category === 'Berisiko Stroke';
@@ -76,7 +149,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         '<tbody>' + tbody + '</tbody>' +
                     '</table>' +
                 '</div>' +
-            '</div>';
+            '</div>' +
+            buildPagination(currentPage, limit, total, totalPages);
 
         container.querySelectorAll('[data-delete-id]').forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -90,7 +164,8 @@ document.addEventListener('DOMContentLoaded', function () {
                         if (!res.ok) {
                             throw new Error('Gagal menghapus');
                         }
-                        loadHistory();
+                        var nextPage = (rows.length === 1 && currentPage > 1) ? currentPage - 1 : currentPage;
+                        loadHistory(nextPage);
                     })
                     .catch(function () {
                         btn.disabled = false;
@@ -98,10 +173,24 @@ document.addEventListener('DOMContentLoaded', function () {
                     });
             });
         });
+
+        container.querySelectorAll('.page-btn[data-page]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                if (btn.disabled) {
+                    return;
+                }
+                var targetPage = Number(btn.getAttribute('data-page'));
+                if (targetPage >= 1 && targetPage !== currentPage) {
+                    loadHistory(targetPage);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
     }
 
-    function loadHistory() {
-        fetch('/api/history')
+    function loadHistory(page) {
+        var targetPage = page || 1;
+        fetch('/api/history?page=' + encodeURIComponent(targetPage) + '&limit=' + pageSize)
             .then(function (res) {
                 if (!res.ok) {
                     throw new Error('HTTP ' + res.status);
@@ -109,12 +198,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 return res.json();
             })
             .then(function (data) {
-                renderRows(data.riwayat || []);
+                renderRows(data);
             })
             .catch(function () {
                 renderEmpty('Riwayat belum tersedia. Pastikan database Cloudflare D1 sudah terhubung dengan binding "DB".');
             });
     }
 
-    loadHistory();
+    loadHistory(1);
 });
